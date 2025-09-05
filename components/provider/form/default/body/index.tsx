@@ -17,7 +17,6 @@ export default function BodyDefaultForm() {
     return (
         <>
             <div className="container flex flex-col gap-6">
-
                 <div className="flex flex-col justify-left mx-4">
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -35,7 +34,6 @@ export default function BodyDefaultForm() {
                                                 <Input placeholder="shadcn" {...field} />
 
                                             </FormControl>
-
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -47,6 +45,13 @@ export default function BodyDefaultForm() {
                         </form>
                     </Form>
                 </div>
+                {form.getValues("username") && (
+                    <div className="mx-4">
+                        <p>
+                            <strong>Username:</strong> {form.getValues("username")}
+                        </p>
+                    </div>
+                )}
             </div>
         </>
 
