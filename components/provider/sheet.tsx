@@ -26,8 +26,3 @@ export default function SheetProvider({ triggerProps }: SheetProviderProps) {
         </>
     )
 }
-
-// Passar um Trigger que provavelmente será o botão personalizado
-// Passar os textos
-// Passar o Description
-// Passar o form como children ou algo do tipo

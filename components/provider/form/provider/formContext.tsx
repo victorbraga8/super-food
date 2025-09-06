@@ -4,8 +4,13 @@ import { useForm, UseFormReturn } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { formSchema } from "../../validation/form"
 import { FormValues } from "../../types"
+import { onSubmit } from "../functions/index"
 
-const FormContext = createContext<UseFormReturn<FormValues> | null>(null)
+type ExtendedForm = UseFormReturn<FormValues> & {
+    onSubmit: (values: FormValues) => void;
+};
+
+const FormContext = createContext<ExtendedForm | null>(null);
 
 export function FormProvider({ children }: { children: React.ReactNode }) {
     const form = useForm<FormValues>({
@@ -15,7 +20,7 @@ export function FormProvider({ children }: { children: React.ReactNode }) {
         },
     })
 
-    return <FormContext.Provider value={form}>{children}</FormContext.Provider>
+    return <FormContext.Provider value={{ ...form, onSubmit }}>{children}</FormContext.Provider>
 }
 
 export function useFormContext() {
