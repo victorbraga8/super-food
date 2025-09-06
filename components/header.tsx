@@ -2,6 +2,7 @@ import Image from "next/image";
 import SheetProvider from "./provider/sheet";
 import { headerButtonSheet } from "./provider/data";
 import { ModeToggle } from "./theme-mode";
+import SearchBar from "./search-bar";
 
 export default function Header() {
 
