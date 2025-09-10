@@ -19,7 +19,7 @@ export default async function CategoryList() {
     console.log("Categories:", categories)
     return (
         <>
-            Category List
+            Category List Temp
         </>
     )
 
