@@ -1,18 +1,13 @@
-import { PrismaClient } from "@/app/generated/prisma";
+import { PrismaClient } from "@prisma/client";
 
-declare global {
-    var cachedPrisma: PrismaClient | undefined
-}
-
-let prisma: PrismaClient;
-
-if (process.env.NODE_ENV === 'production') {
-    prisma = new PrismaClient();
-} else {
-    if (!global.cachedPrisma) {
-        global.cachedPrisma = new PrismaClient();
-    }
-    prisma = global.cachedPrisma;
-}
+const prisma = new PrismaClient({
+    datasources: {
+        db: {
+            url: process.env.NODE_ENV === 'production'
+                ? process.env.DATABASE_URL
+                : process.env.DIRECT_URL,
+        },
+    },
+});
 
 export const db = prisma;
